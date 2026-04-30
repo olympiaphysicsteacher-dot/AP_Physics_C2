@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Physics Mastery Quiz: Questions 1-30</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; color: #333; line-height: 1.6; padding: 20px; }
+        .quiz-container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #1a73e8; border-bottom: 2px solid #e8f0fe; padding-bottom: 10px; }
+        .question-block { margin-bottom: 25px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; transition: 0.3s; }
+        .question-text { font-weight: bold; font-size: 1.1em; margin-bottom: 12px; display: block; }
+        .difficulty { font-size: 0.8em; text-transform: uppercase; color: #70757a; margin-bottom: 8px; display: block; }
+        .options-list { list-style: none; padding: 0; }
+        .options-list li { margin: 8px 0; }
+        label { cursor: pointer; display: block; padding: 10px; border-radius: 6px; background: #f8f9fa; border: 1px solid #f1f3f4; }
+        label:hover { background: #e8f0fe; }
+        input[type="radio"] { margin-right: 12px; }
+        .feedback { margin-top: 10px; font-weight: bold; display: none; padding: 8px; border-radius: 4px; }
+        .correct { background-color: #d4edda; color: #155724; }
+        .incorrect { background-color: #f8d7da; color: #721c24; }
+        .controls { text-align: center; margin-top: 30px; position: sticky; bottom: 20px; }
+        button { padding: 12px 30px; font-size: 1em; border: none; border-radius: 25px; cursor: pointer; transition: 0.2s; font-weight: bold; }
+        #submit-btn { background-color: #1a73e8; color: white; margin-right: 10px; }
+        #submit-btn:hover { background-color: #1557b0; }
+        #redo-btn { background-color: #dadce0; color: #3c4043; }
+        #redo-btn:hover { background-color: #bdc1c6; }
+        #final-score { text-align: center; font-size: 1.5em; margin-top: 20px; color: #1a73e8; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Physics Practice: Questions 1-30</h1>
+    <div id="quiz-form"></div>
+    
+    <div id="final-score"></div>
+    
+    <div class="controls">
+        <button id="submit-btn" onclick="calculateScore()">Submit Answers</button>
+        <button id="redo-btn" onclick="resetQuiz()">Redo Quiz</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "A projectile is launched with an initial velocity of 50 m/s at an angle of 37° above the horizontal. What is the horizontal displacement when it returns to its initial height?", a: "C", opts: ["250 m", "500 m", "200 m", "125 m"], diff: "easy" },
+        { q: "Two spaceships A and B move at 0.5c (+x) and 0.7c (-x) relative to a station. What is the magnitude of B's velocity as measured by A?", a: "A", opts: ["0.89c", "1.2c", "0.31c", "0.2c"], diff: "hard" },
+        { q: "A satellite at perigee has v₁ = 9000 m/s at r₁ = 7000 km. What is its velocity at apogee where r₂ = 10000 km?", a: "A", opts: ["6300 m/s", "12857 m/s", "9000 m/s", "4500 m/s"], diff: "medium" },
+        { q: "A particle's position is x(t) = 3sin(ωt) + 4cos(ωt). What is the maximum possible displacement from the origin?", a: "A", opts: ["5 m", "4 m", "7 m", "3 m"], diff: "medium" },
+        { q: "If v₀ = 5 m/s, aₓ = 2 m/s², and t = 3s, what is v?", a: "B", opts: ["15 m/s", "11 m/s", "7 m/s", "9 m/s"], diff: "easy" },
+        { q: "Particle A has (v₀, a). Particle B has (2v₀, -a). After how much time will they be at the same position again?", a: "D", opts: ["3v₀/a", "v₀/a", "v₀/2a", "2v₀/a"], diff: "medium" },
+        { q: "A projectile (50 m/s, 30°) is launched. What is the horizontal distance traveled at maximum height?", a: "C", opts: ["62.5 m", "216.5 m", "110.3 m", "250 m"], diff: "medium" },
+        { q: "A rocket accelerates vertically at 15 m/s². Minimum time to reach 500 m height?", a: "A", opts: ["8.16 s", "5.77 s", "7.30 s", "11.55 s"], diff: "easy" },
+        { q: "A car travels 100m East, then 50m West. Which is true?", a: "D", opts: ["Disp: 50m; Dist: 100m East", "Disp: 150m East; Dist: 50m", "Disp: 150m; Dist: 50m East", "Displacement: 50 m East; Distance: 150 m"], diff: "easy" },
+        { q: "Car A (2.0 m/s², 10s then constant v) and Car B (1.0 m/s² continuous). How long until B catches A?", a: "C", opts: ["25 s", "40 s", "34 s", "30 s"], diff: "medium" },
+        { q: "Uniform rod L, mass M has mass m at one end. Distance from original center to new center of mass?", a: "D", opts: ["mL/(M+m)", "ML/(2(M+m))", "L/2", "mL/(2(M+m))"], diff: "easy" },
+        { q: "A particle moves under central force F = -kr. The velocity changes because:", a: "D", opts: ["Force is always perpendicular", "Angular momentum is not conserved", "Total mechanical energy increases", "The force has a component parallel to motion"], diff: "easy" },
+        { q: "5.0 kg block, μs = 0.40. At what horizontal force F will it begin to move?", a: "C", opts: ["49.0 N", "12.5 N", "19.6 N", "2.0 N"], diff: "easy" },
+        { q: "Circle r = 3m, θ(t) = 2t³ - 3t² + t. Magnitude of net acceleration at t = 2.0 s?", a: "C", opts: ["81.0 m/s²", "63.0 m/s²", "510.9 m/s²", "54.0 m/s²"], diff: "medium" },
+        { q: "How is kinetic friction calculated?", a: "A", opts: ["Normal force times friction coefficient", "Force minus tension", "Mass times acceleration", "Weight divided by area"], diff: "easy" },
+        { q: "One side of a regular hexagon wire is removed. CM of remaining wire?", a: "B", opts: ["At center of original hexagon", "On line toward missing side midpoint at 1/5 distance", "At intersection of diagonals", "At centroid of irregular pentagon"], diff: "medium" },
+        { q: "Projectile fired horizontally in medium F = -kv. Distance traveled until v = v₀/e?", a: "A", opts: ["x = (mv₀/k)(1 - 1/e)", "x = v₀/k", "x = mv₀²/k", "x = v₀²/kg"], diff: "hard" },
+        { q: "Particle in medium F = -kv. Fraction of kinetic energy remaining after time t = m/k?", a: "C", opts: ["1/√e", "1/e", "1/e²", "1/2"], diff: "medium" },
+        { q: "Massive spring m, constant k, mass M attached. Effective spring constant keff?", a: "D", opts: ["keff = k(1 - m/3M)", "keff = k(1 - m/M)", "keff = k", "keff = k/(1 + m/3M)"], diff: "hard" },
+        { q: "Pulley system: m₁ on frictionless table, m₂ hanging. Correct FBD statement for m₁?", a: "D", opts: ["Normal force = m₁g", "Tension = m₂g", "Tension = (m₁+m₂)a", "The tension force is equal in magnitude to m₁a"], diff: "easy" },
+        { q: "Spring released from compression x. Potential energy fraction at equilibrium?", a: "C", opts: ["1/2", "1/4", "0", "1"], diff: "easy" },
+        { q: "Which scenario describes zero average power?", a: "A", opts: ["No work is done", "Constant speed", "Constant force", "Increasing velocity"], diff: "easy" },
+        { q: "Kinetic energy increases by factor of 9. Momentum change factor?", a: "C", opts: ["√9", "9", "3", "81"], diff: "medium" },
+        { q: "True statement about work-energy theorem?", a: "C", opts: ["Net work = F * v", "Net work = Total energy change", "Net work equals kinetic energy change", "Net work = PE change"], diff: "easy" },
+        { q: "Significance of defining PE zero where net force is zero?", a: "B", opts: ["Total energy = 0", "Places minimum of PE at U=0", "PE is proportional to position", "Eliminates need to calculate force from PE"], diff: "medium" },
+        { q: "How does mechanical energy dissipate?", a: "A", opts: ["As thermal energy or sound", "As gravitational energy", "As chemical energy", "As nuclear energy"], diff: "easy" },
+        { q: "0.5 kg, k=200 N/m, A=0.1m. Position where instantaneous power is maximum?", a: "B", opts: ["x = 0", "x = ±A/√2", "x = ±A", "x = ±A/2"], diff: "hard" },
+        { q: "1.5 kg slides down 2m. 20% energy dissipated. Max compression of k=500 N/m spring?", a: "A", opts: ["0.31 m", "0.27 m", "0.24 m", "0.21 m"], diff: "medium" },
+        { q: "Spring energy vs Frictional work: If friction work ≥ PE, max distance d beyond rough patch?", a: "D", opts: ["d = (kx²/2 - μmgL)/mg", "d = (kx²/2 - μmgL)/(μmg)", "d = √(kx²-2μmgL)/√(2μmg)", "d = 0"], diff: "medium" },
+        { q: "When is no work done on an object by a force?", a: "B", opts: ["Force is parallel to displacement", "Force is perpendicular to displacement", "Object moves in a circle", "Force is constant"], diff: "easy" }
+    ];
+
+    const form = document.getElementById('quiz-form');
+
+    function loadQuiz() {
+        form.innerHTML = '';
+        quizData.forEach((item, index) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.id = `block-${index}`;
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            let optionsHtml = '';
+            item.opts.forEach((opt, i) => {
+                optionsHtml += `
+                    <li>
+                        <label>
+                            <input type="radio" name="q${index}" value="${letters[i]}">
+                            ${letters[i]}) ${opt}
+                        </label>
+                    </li>
+                `;
+            });
+
+            block.innerHTML = `
+                <span class="difficulty">${item.diff}</span>
+                <span class="question-text">Question ${index + 1}: ${item.q}</span>
+                <ul class="options-list">${optionsHtml}</ul>
+                <div class="feedback" id="feedback-${index}"></div>
+            `;
+            form.appendChild(block);
+        });
+    }
+
+    function calculateScore() {
+        let score = 0;
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const feedback = document.getElementById(`feedback-${index}`);
+            const block = document.getElementById(`block-${index}`);
+            
+            feedback.style.display = 'block';
+            
+            if (selected && selected.value === item.a) {
+                score++;
+                feedback.innerHTML = "✓ Correct!";
+                feedback.className = "feedback correct";
+                block.style.borderColor = "#28a745";
+            } else {
+                feedback.innerHTML = `✗ Incorrect. Correct answer is ${item.a}`;
+                feedback.className = "feedback incorrect";
+                block.style.borderColor = "#dc3545";
+            }
+        });
+
+        const finalScore = document.getElementById('final-score');
+        finalScore.style.display = 'block';
+        finalScore.innerHTML = `Your Score: ${score} / ${quizData.length} (${Math.round(score/quizData.length*100)}%)`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        loadQuiz();
+        document.getElementById('final-score').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
